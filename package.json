@@ -8,8 +8,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome lint",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test lib/*.test.mjs",
-    "test:demo": "DEMO=1 next build && node scripts/demo-smoke.mjs"
+    "test:demo": "DEMO=1 next build && node scripts/demo-smoke.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",
