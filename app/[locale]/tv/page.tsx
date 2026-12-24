@@ -14,6 +14,7 @@ import LoadingStatus from "@/components/skeletons/LoadingStatus";
 import MovieCardSkeleton from "@/components/skeletons/MovieCardSkeleton";
 import { usePagedList } from "@/hooks/usePagedList";
 import { useProviderFilter } from "@/hooks/useProviderFilter";
+import Loading from "./loading";
 
 type Category = "popular" | "trending" | "top_rated";
 
@@ -143,7 +144,7 @@ function TVListContent() {
 
 export default function TVListPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<Loading />}>
       <TVListContent />
     </Suspense>
   );

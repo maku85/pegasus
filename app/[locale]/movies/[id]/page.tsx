@@ -22,6 +22,12 @@ import { tmdbImage } from "@/lib/image";
 import { DAY, requireIds, tmdbFetch, withEnglishOverview } from "@/lib/tmdb";
 import { pickTrailer } from "@/lib/trailer";
 
+// Built on the first visit, then cached by the CDN and rebuilt at most once a day
+export const revalidate = 86400;
+export function generateStaticParams() {
+  return [];
+}
+
 interface MoviePageProps {
   params: Promise<{ id: string; locale: string }>;
 }

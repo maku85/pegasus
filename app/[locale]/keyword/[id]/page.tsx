@@ -6,6 +6,12 @@ import MovieCard from "@/components/media/MovieCard";
 import { pageTitle } from "@/lib/metadata";
 import { requireIds, tmdbFetch } from "@/lib/tmdb";
 
+// Built on the first visit, then cached by the CDN and rebuilt at most once a day
+export const revalidate = 86400;
+export function generateStaticParams() {
+  return [];
+}
+
 interface KeywordPageProps {
   params: Promise<{ id: string; locale: string }>;
 }

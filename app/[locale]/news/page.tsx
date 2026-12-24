@@ -3,6 +3,9 @@ import { getTranslations } from "next-intl/server";
 import NewsSection from "@/components/widgets/NewsSection";
 import { pageTitle } from "@/lib/metadata";
 
+// Cached by the CDN and rebuilt in the background at most once an hour
+export const revalidate = 3600;
+
 interface NewsPageProps {
   params: Promise<{ locale: string }>;
 }

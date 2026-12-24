@@ -12,6 +12,7 @@ import LoadingStatus from "@/components/skeletons/LoadingStatus";
 import MovieCardSkeleton from "@/components/skeletons/MovieCardSkeleton";
 import { usePagedList } from "@/hooks/usePagedList";
 import { useRouter } from "@/i18n/routing";
+import Loading from "./loading";
 
 function SearchForm() {
   const t = useTranslations("SearchPage");
@@ -242,7 +243,7 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<Loading />}>
       <SearchContent />
     </Suspense>
   );

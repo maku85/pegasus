@@ -4,7 +4,7 @@ import type { Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { ReactNode } from "react";
 
 import Footer from "@/components/layout/Footer";
@@ -12,6 +12,12 @@ import Navbar from "@/components/layout/Navbar";
 import { openGraph } from "@/lib/metadata";
 
 const inter = Inter({ subsets: ["latin"] });
+
+// Both languages built ahead, so pages can be cached by the CDN instead of
+// rendered by a function on every visit
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "it" }];
+}
 
 export async function generateMetadata({
   params,
@@ -52,8 +58,9 @@ export default async function RootLayout({
   if (!["en", "it"].includes(locale as any)) {
     notFound();
   }
+  setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
   const tDemo = await getTranslations({ locale, namespace: "Demo" });
 
   return (

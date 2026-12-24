@@ -14,6 +14,12 @@ import { openGraph, pageTitle } from "@/lib/metadata";
 import { tmdbImage } from "@/lib/image";
 import { DAY, requireIds, tmdbFetch } from "@/lib/tmdb";
 
+// Built on the first visit, then cached by the CDN and rebuilt at most once a day
+export const revalidate = 86400;
+export function generateStaticParams() {
+  return [];
+}
+
 interface PersonPageProps {
   params: Promise<{ id: string; locale: string }>;
 }

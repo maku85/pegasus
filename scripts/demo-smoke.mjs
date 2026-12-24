@@ -10,6 +10,10 @@ const PAGES = [
   "/movies/1011", "/movies/1012", "/tv/2001", "/tv/2008", "/tv/2001/season/1",
   "/person/3001", "/person/3005", "/person/3004", "/collection/4001", "/keyword/5001",
 ];
+// Static shells: the browser reads the query and draws them
+const BROWSER_PAGES = new Set([
+  "/movies", "/tv", "/search", "/search?query=orchard", "/watchlist", "/movies/random",
+]);
 const APIS = [
   "/api/genres?lang=it", "/api/genres/tv?lang=en",
   "/api/movie-list?lang=it&type=trending&page=1",
@@ -44,10 +48,13 @@ try {
       const res = await fetch(BASE + url);
       const html = await res.text();
       check(res.status === 200, `${url}: status ${res.status}`);
-      // A page that fails while streaming keeps status 200: look for its trace
-      check(!/\$RX\(|data-dgst=/.test(html), `${url}: failed while rendering`);
-      // The watchlist is drawn by the browser only
-      check(/<h1[\s>]/.test(html) || path === "/watchlist", `${url}: no heading`);
+      if (BROWSER_PAGES.has(path)) {
+        check(html.includes('role="status"'), `${url}: no loading skeleton`);
+      } else {
+        // A page that fails while streaming keeps status 200: look for its trace
+        check(!/\$RX\(|data-dgst=/.test(html), `${url}: failed while rendering`);
+        check(/<h1[\s>]/.test(html), `${url}: no heading`);
+      }
       check(!html.includes("image.tmdb.org"), `${url}: uses a TMDB image`);
       check(/<title>[^<]*Row Seven/.test(html), `${url}: no title`);
       for (const [image] of html.matchAll(/\/demo-image\/[\w-]+\.svg/g)) images.add(image);

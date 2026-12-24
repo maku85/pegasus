@@ -10,6 +10,7 @@ import RandomResult, { type RandomItem } from "@/components/media/RandomResult";
 import { useProviderFilter } from "@/hooks/useProviderFilter";
 import { getNavigation } from "@/lib/navigation";
 import { decades } from "@/lib/params";
+import Loading from "./loading";
 
 interface Genre {
   id: number;
@@ -281,7 +282,7 @@ function RandomContent() {
 
 export default function RandomMoviePage() {
   return (
-    <Suspense>
+    <Suspense fallback={<Loading />}>
       <RandomContent />
     </Suspense>
   );

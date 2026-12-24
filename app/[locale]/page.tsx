@@ -6,6 +6,9 @@ import MovieCard from "@/components/media/MovieCard";
 import HomeNewsWidget from "@/components/widgets/HomeNewsWidget";
 import { tmdbFetch } from "@/lib/tmdb";
 
+// Cached by the CDN and rebuilt in the background at most once an hour
+export const revalidate = 3600;
+
 export default async function Home({
   params,
 }: {
